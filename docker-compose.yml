@@ -1,0 +1,55 @@
+version: "3.8"
+
+services:
+  # SQL Server Database
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: scripts-manager-db
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Passw0rd
+      - MSSQL_PID=Express
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - scripts-manager-network
+
+  # .NET Core Web API Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: scripts-manager-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=ScriptsManagerDB;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=true;MultipleActiveResultSets=true
+    ports:
+      - "5000:80"
+    depends_on:
+      - sqlserver
+    volumes:
+      - ./backend/uploads:/app/uploads
+    networks:
+      - scripts-manager-network
+
+  # Angular Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: scripts-manager-web
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - scripts-manager-network
+
+volumes:
+  sqlserver_data:
+
+networks:
+  scripts-manager-network:
+    driver: bridge

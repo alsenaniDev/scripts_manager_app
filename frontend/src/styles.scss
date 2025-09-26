@@ -1,0 +1,173 @@
+/* You can add global styles to this file, and also import other style files */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+}
+
+.p-card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.p-button {
+    border-radius: 4px;
+}
+
+.p-inputtext {
+    border-radius: 4px;
+}
+
+.p-dropdown {
+    border-radius: 4px;
+}
+
+.p-fileupload {
+    border-radius: 4px;
+}
+
+.status-doing {
+    color: #f39c12;
+    font-weight: 600;
+}
+
+.status-done {
+    color: #27ae60;
+    font-weight: 600;
+}
+
+.status-approved {
+    color: #3498db;
+    font-weight: 600;
+}
+
+.status-deployed {
+    color: #2ecc71;
+    font-weight: 600;
+}
+
+.environment-dev {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+}
+
+.environment-qc {
+    background-color: #fff3e0;
+    color: #f57c00;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+}
+
+.environment-prod {
+    background-color: #ffebee;
+    color: #d32f2f;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+}
+
+.dashboard-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.dashboard-card .p-card-title {
+    color: white;
+}
+
+.dashboard-card .p-card-content {
+    color: white;
+}
+
+.upload-area {
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    border-color: #007bff;
+    background-color: #f8f9fa;
+}
+
+.upload-area.dragover {
+    border-color: #007bff;
+    background-color: #e3f2fd;
+}
+
+.script-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.script-item:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.script-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.script-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.script-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+
+.error-message {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 1rem;
+    border-radius: 4px;
+    margin: 1rem 0;
+}
+
+.success-message {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+    padding: 1rem;
+    border-radius: 4px;
+    margin: 1rem 0;
+}
+
+.info-message {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    padding: 1rem;
+    border-radius: 4px;
+    margin: 1rem 0;
+}
